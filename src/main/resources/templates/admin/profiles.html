@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gérer les membres</title>
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+
+    <h1>Gérer les membres</h1>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Statut</th>
+                <th>Poste</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${profiles}">
+                <td th:text="${p.fullName}">Nom</td>
+                <td>
+                    <form th:action="@{/admin/profiles/{id}/status(id=${p.profileId})}" method="post">
+                        <select name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                                    th:selected="${s == p.status}"></option>
+                        </select>
+                        <button type="submit">Changer</button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/admin/profiles/{id}/position(id=${p.profileId})}" method="post">
+                        <select name="position">
+                            <option th:each="pos : ${positions}" th:value="${pos}" th:text="${pos}"
+                                    th:selected="${pos == p.position}"></option>
+                        </select>
+                        <button type="submit">Changer</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

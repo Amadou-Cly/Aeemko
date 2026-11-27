@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <nav th:fragment="nav">
+        <a th:href="@{/events}">Événements</a> |
+        <a th:href="@{/announcements}">Annonces</a> |
+        <a th:href="@{/profiles}">Membres</a> |
+        <a th:href="@{/registrations/mine}">Mes inscriptions</a> |
+        <a th:href="@{/profiles/me}">Mon profil</a>
+        <span th:if="${isAdmin}">
+            | <a th:href="@{/admin/registrations}">Inscriptions en attente</a>
+            | <a th:href="@{/admin/profiles}">Gérer les membres</a>
+        </span>
+        <!-- logout must be a POST (with the CSRF token that th:action adds) -->
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit">Déconnexion</button>
+        </form>
+        <hr/>
+    </nav>
+</body>
+</html>

@@ -40,7 +40,9 @@ public interface IProfileRepo extends JpaRepository<Profile, Long>{
 	
 	List<Profile> findByIsActive(boolean isActive);
 	
-	List<Profile> findByFirsNameContainingIgnoreCaseOrLastNameIgnoreCase(String firsName, String lastName);
+	List<Profile> findByFirstNameContainingIgnoreCaseOrLastNameIgnoreCase(String firstName, String lastName);
+
+
 	
 	
 	

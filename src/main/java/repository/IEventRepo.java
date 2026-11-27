@@ -11,9 +11,9 @@ import java.time.LocalTime;
 
 
 public interface IEventRepo extends JpaRepository<Event, Long> {
-	boolean exiexistsByEvent(Event event);
+	/*boolean exiexistsByEvent(Event event);
 	
-	boolean exiexistsByEventId(Event eventId);
+	boolean exiexistsByEventId(Event eventId);*/
 	
 	List<Event> findByEventId(long eventId);
 	

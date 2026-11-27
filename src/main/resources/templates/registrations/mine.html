@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes inscriptions</title>
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+
+    <h1>Mes inscriptions</h1>
+
+    <p th:if="${message}" style="color:green" th:text="${message}"></p>
+    <p th:if="${error}" style="color:red" th:text="${error}"></p>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Événement</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Demande du</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="r : ${registrations}">
+                <td><a th:href="@{/events/{id}(id=${r.eventId})}" th:text="${r.eventTitle}">Événement</a></td>
+                <td th:text="${r.eventDate}">Date</td>
+                <td th:text="${r.status}">Statut</td>
+                <td th:text="${#temporals.format(r.registrationDate, 'dd/MM/yyyy HH:mm')}">Date</td>
+                <td>
+                    <form th:if="${r.status.name() != 'Cancelled'}"
+                          th:action="@{/registrations/{id}/cancel(id=${r.registrationId})}" method="post">
+                        <button type="submit">Annuler</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(registrations)}">Vous n'avez aucune inscription.</p>
+</body>
+</html>

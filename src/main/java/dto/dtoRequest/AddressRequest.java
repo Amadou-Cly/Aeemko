@@ -9,27 +9,27 @@ import jakarta.validation.constraints.Pattern;
 public class AddressRequest {
  
 	@NotBlank(message = "Veillez entrer le nom du quartier")
-	@Pattern(regexp = "^[A-Za-z ]{3,30}$", message = "Le nom du quartier est incorrect")
+	@Pattern(regexp = "^[\\p{L} ]{3,30}$", message = "Le nom du quartier est incorrect")
 	private String title;
  
 	@NotBlank(message = "Veillez entrer le nom de la rue")
-	@Pattern(regexp = "^[A-Za-z ]{3,30}$", message = "Le nom de la rue est incorrect")
+	@Pattern(regexp = "^[\\p{L} ]{3,30}$", message = "Le nom de la rue est incorrect")
 	private String street;
  
-	@Min(value = 0, message = "Le numéro doit être supérieur ou égal à 0")
+	@Min(value = 1, message = "Le numéro doit être supérieur ou égal à 0")
 	@Max(value = 100, message = "Le numéro doit être inférieur ou égal à 100")
 	private int houseNo;
  
-	@Min(value = 0, message = "Le numéro doit être supérieur ou égal à 0")
+	@Min(value = 1, message = "Le numéro doit être supérieur ou égal à 0")
 	@Max(value = 100, message = "Le numéro doit être inférieur ou égal à 100")
 	private int apartNo;
  
 	@NotBlank(message = "Veillez entrer le nom du district")
-	@Pattern(regexp = "^[A-Za-z ]{3,30}$", message = "Le nom du district est incorrect")
+	@Pattern(regexp =  "^[\\p{L} ]{3,30}$", message = "Le nom du district est incorrect")
 	private String district;
  
 	@NotBlank(message = "Veillez entrer le code postal")
-	@Pattern(regexp = "^[A-Za-z0-9]{5}$", message = "Le code postal doit contenir 5 caractères")
+	@Pattern(regexp = "^[0-9]{5}$", message = "Le code postal doit contenir 5 caractères")
 	private String codePostal;
  
 	// getters and setters

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Membres</title>
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+
+    <h1>Membres</h1>
+
+    <form th:action="@{/profiles}" method="get">
+        <input type="text" name="name" th:value="${search}" placeholder="Rechercher un nom" />
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Poste</th>
+                <th>Activité</th>
+                <th>Statut</th>
+                <th>Ville</th>
+                <th>Pays</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${profiles}">
+                <td th:text="${p.fullName}">Nom</td>
+                <td th:text="${p.position}">Poste</td>
+                <td th:text="${p.activity}">Activité</td>
+                <td th:text="${p.status}">Statut</td>
+                <td th:text="${p.city}">Ville</td>
+                <td th:text="${p.country}">Pays</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(profiles)}">Aucun membre trouvé.</p>
+</body>
+</html>

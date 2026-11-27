@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscriptions en attente</title>
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+
+    <h1>Inscriptions en attente</h1>
+
+    <p th:if="${message}" style="color:green" th:text="${message}"></p>
+    <p th:if="${error}" style="color:red" th:text="${error}"></p>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Membre</th>
+                <th>Événement</th>
+                <th>Date de l'événement</th>
+                <th>Demande du</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="r : ${registrations}">
+                <td th:text="${r.attendeeName}">Membre</td>
+                <td><a th:href="@{/events/{id}(id=${r.eventId})}" th:text="${r.eventTitle}">Événement</a></td>
+                <td th:text="${r.eventDate}">Date</td>
+                <td th:text="${#temporals.format(r.registrationDate, 'dd/MM/yyyy HH:mm')}">Date</td>
+                <td>
+                    <form th:action="@{/admin/registrations/{id}/approve(id=${r.registrationId})}" method="post">
+                        <button type="submit">Approuver</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(registrations)}">Aucune inscription en attente.</p>
+</body>
+</html>

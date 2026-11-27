@@ -91,7 +91,7 @@ public class Event {
 	public void setDescription(String description) {
 		this.description = description;
 	}
-
+	
 	public LocalDate getEventDate() {
 		return eventDate;
 	}
@@ -115,6 +115,14 @@ public class Event {
 	public void setLocation(String location) {
 		this.location = location;
 	}
+	
+	public int getCapacity() {
+		return capacity;
+	}
+
+	public void setCapacity(int capacity) {
+		this.capacity = capacity;
+	}
 
 	public LocalDateTime getCreatedAt() {
 		return createdAt;
@@ -131,12 +139,13 @@ public class Event {
 	// arg and no arg constructors
 	public Event() {}
 	public Event(String title, String description, LocalDate eventDate, LocalTime eventTime,
-			String location, Profile profile) {
+			String location, int capacity, Profile profile) {
 		this.title = title;
 		this.description = description;
 		this.eventDate = eventDate;
 		this.eventTime = eventTime;
 		this.location = location;
+		this.capacity = capacity;
 		this.profile = profile;
 	}
 

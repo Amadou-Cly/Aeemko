@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon profil</title>
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+
+    <h1>Mon profil</h1>
+
+    <p th:text="'Nom : ' + ${profile.fullName}">Nom</p>
+    <p th:text="'Poste : ' + ${profile.position}">Poste</p>
+    <p th:text="'Activité : ' + ${profile.activity}">Activité</p>
+    <p th:text="'Statut : ' + ${profile.status}">Statut</p>
+    <p th:text="'Ville : ' + ${profile.city}">Ville</p>
+    <p th:text="'Pays : ' + ${profile.country}">Pays</p>
+
+    <p th:if="${profile.status.name() == 'Pending'}">
+        Votre profil est en attente de validation par un administrateur.
+    </p>
+
+    <a th:href="@{/profiles/edit}">Modifier mon profil</a>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+</head>
+<body>
+    <h1>Connexion</h1>
+
+    <p th:if="${param.error}" style="color:red">Nom d'utilisateur ou mot de passe incorrect</p>
+    <p th:if="${param.logout}">Vous êtes déconnecté</p>
+    <p th:if="${param.registered}">Compte créé, vous pouvez vous connecter</p>
+
+    <form th:action="@{/login}" method="post">
+        <label>Nom d'utilisateur :</label>
+        <input type="text" name="username" required /><br/>
+
+        <label>Mot de passe :</label>
+        <input type="password" name="password" required /><br/>
+
+        <button type="submit">Se connecter</button>
+    </form>
+
+    <a th:href="@{/register}">Créer un compte</a>
+</body>
+</html>

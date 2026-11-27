@@ -9,11 +9,11 @@ import jakarta.validation.constraints.Pattern;
 @Embeddable
 public class Address {
 	@NotBlank(message = "Veillez le nom du quartier")
-	@Pattern(regexp = "^[Aa-Zz]{3,30}$")
+	@Pattern(regexp = "^[\\p{L} ]{3,30}$")
 	private String title;
 	
 	@NotBlank(message = "Veillez le nom de la rue")
-	@Pattern(regexp = "^[A-Za-z]{3,30}$")
+	@Pattern(regexp = "^[\\p{L} ]{3,30}$")
 	private String street;
 	@Min(value = 0 , message = "Le numero dois être superieur est à 0")
 	@Max(value = 100, message = "Le numero dois être inferieur est à 100")
@@ -24,11 +24,11 @@ public class Address {
 	private int apartNo;
 	
 	@NotBlank(message = "Veillez le nom du district")
-	@Pattern(regexp = "^[Aa-Zz]{3,30}$")
+	@Pattern(regexp = "^[\\p{L} ]{3,30}$")
 	private String district;
 	
 	@NotBlank(message = "Veillez le numéro du code postal")
-	@Pattern(regexp = "^[Aa-Zz0-9]{5}$")
+	@Pattern(regexp = "^[0-9]{5}$")
 	private String codePostal;
 // getters and setters
 

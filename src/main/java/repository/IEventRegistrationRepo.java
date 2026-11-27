@@ -10,17 +10,18 @@ import model.EventRegistration;
 import model.Profile;
 import model.RegistStatus;
 
-public interface IEventRegistration extends JpaRepository<EventRegistration, Long>{
+public interface IEventRegistrationRepo extends JpaRepository<EventRegistration, Long>{
 	
 	// a profile can register only once per event (unique constraint) - check before saving
 		boolean existsByProfileAndEvent(Profile profile, Event event);
+		
+		boolean existsByEvent(Event event);
+
 	 
 		Optional<EventRegistration> findByProfileAndEvent(Profile profile, Event event);
 	 
 		// "my registrations" page
 		List<EventRegistration> findByProfile(Profile profile);
-		
-		List<EventRegistration> findByProfileId(Profile profileId);
 	 
 		// attendee list of an event
 		List<EventRegistration> findByEvent(Event event);
@@ -33,4 +34,5 @@ public interface IEventRegistration extends JpaRepository<EventRegistration, Lon
 		// admin view: all pending requests
 		List<EventRegistration> findByStatus(RegistStatus status);
 
+	
 }

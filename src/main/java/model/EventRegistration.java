@@ -95,10 +95,11 @@ public class EventRegistration {
 
     public EventRegistration() {}
 
-    public EventRegistration(Profile profile, Event event) {
+    public EventRegistration(Profile profile, Event event, LocalDateTime registrationDate,RegistStatus status ) {
         this.profile = profile;
         this.event = event;
-        this.status = RegistStatus.Pending;
+        this.registrationDate = registrationDate;
+        this.status = status;
     }
 
     // toString

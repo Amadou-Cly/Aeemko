@@ -36,11 +36,11 @@ public class User {
 	@Column(name = "user_email", nullable = false, unique = true)
 	private String email;
 	
-	@NotBlank(message = "Veiller entrer vôtre mot de pass!")
+	/*@NotBlank(message = "Veiller entrer vôtre mot de pass!")
 	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
 			message = "Le mot de pass doit être au moins 8 charcters, une lettre maj, une lettre miniscule,"
 					+ "un character spécial!")
-	@Column(name = "user_password")
+	@Column(name = "user_password")*/
 	private String passWord;
 	
 	@NotNull(message = "Veillez indiquer vôtre rôle!")

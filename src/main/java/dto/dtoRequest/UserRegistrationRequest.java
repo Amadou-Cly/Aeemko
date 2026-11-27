@@ -18,9 +18,9 @@ public class UserRegistrationRequest {
  
 	// raw password: validated here, then hashed in the service before saving
 	@NotBlank(message = "Veillez entrer votre mot de passe!")
-	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
-			message = "Le mot de passe doit contenir au moins 8 caractères, une majuscule, "
-					+ "une minuscule, un chiffre et un caractère spécial!")
+	//@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
+		//	message = "Le mot de passe doit contenir au moins 8 caractères, une majuscule, "
+			//		+ "une minuscule, un chiffre et un caractère spécial!")
 	private String password;
  
 	//confirmation

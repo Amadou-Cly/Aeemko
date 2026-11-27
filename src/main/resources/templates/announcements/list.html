@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Annonces</title>
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+
+    <h1>Annonces</h1>
+
+    <p th:if="${isAdmin}"><a th:href="@{/admin/announcements/new}">+ Créer une annonce</a></p>
+
+    <div th:each="a : ${announcements}" style="border:1px solid #ccc; margin:10px 0; padding:10px;">
+        <h3 th:text="${a.title}">Titre</h3>
+        <p th:text="${a.content}">Contenu</p>
+        <small th:text="${a.authorName} + ' - ' + ${#temporals.format(a.postedDate, 'dd/MM/yyyy HH:mm')}">Auteur</small>
+        <br/>
+        <small th:if="${a.eventId != null}">
+            Événement :
+            <a th:href="@{/events/{id}(id=${a.eventId})}" th:text="${a.eventTitle}">Événement</a>
+        </small>
+
+        <div th:if="${isAdmin}">
+            <a th:href="@{/admin/announcements/{id}/edit(id=${a.announcementId})}">Modifier</a>
+            <form th:action="@{/admin/announcements/{id}/delete(id=${a.announcementId})}" method="post" style="display:inline"
+                  onsubmit="return confirm('Supprimer cette annonce ?');">
+                <button type="submit">Supprimer</button>
+            </form>
+        </div>
+    </div>
+
+    <p th:if="${#lists.isEmpty(announcements)}">Aucune annonce pour le moment.</p>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Événement</title>
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+
+    <h1 th:text="${pageTitle}">Événement</h1>
+
+    <form th:action="@{${formAction}}" th:object="${eventRequest}" method="post">
+
+        <ul th:if="${#fields.hasErrors('*')}" style="color:red">
+            <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+        </ul>
+
+        <label>Titre :</label>
+        <input type="text" th:field="*{title}" /><br/>
+
+        <label>Description :</label>
+        <textarea th:field="*{description}"></textarea><br/>
+
+        <label>Date :</label>
+        <input type="date" th:field="*{eventDate}" /><br/>
+
+        <label>Heure :</label>
+        <input type="time" th:field="*{eventTime}" /><br/>
+
+        <label>Lieu :</label>
+        <input type="text" th:field="*{location}" /><br/>
+
+        <label>Capacité :</label>
+        <input type="number" th:field="*{capacity}" /><br/>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a th:href="@{/events}">Retour à la liste</a>
+</body>
+</html>

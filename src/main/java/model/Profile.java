@@ -34,7 +34,7 @@ public class Profile {
 	@Pattern(regexp= "^[A-Z][a-z]{2,15}( [A-Z][a-z]{2,15})?$", 
 					message = "Le prénom doit être commencer par une lettre majscule" )
 	@Column(name = "first_name")
-	private String firsName;
+	private String firstName;
 	
 	@NotBlank(message = "Veillez entrer nom!")
 	@Pattern(regexp= "^[A-Z][a-z]{2,15}( [A-Z][a-z]{2,15})?$", 
@@ -105,13 +105,22 @@ public class Profile {
 	
 	
 //getters and setters
+	
 
-	public String getFirsName() {
-		return firsName;
+	public String getFirstName() {
+		return firstName;
 	}
 
-	public void setFirsName(String firsName) {
-		this.firsName = firsName;
+	public User getUser() {
+		return user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
 	}
 
 	public String getLastName() {
@@ -208,10 +217,10 @@ public class Profile {
 
 	// arg and no arg constructors
 public Profile() {}
-public Profile(String firsName, String lastName, LocalDate birthDate, String phoneNum,
+public Profile(String firstName, String lastName, LocalDate birthDate, String phoneNum,
 			String emergenceNum, Activity activity, Position position, Address address, 
-			String city, String country ,Status status, boolean isActive) {
-	this.firsName = firsName;
+			String city, String country ,Status status,User user, boolean isActive) {
+	this.firstName = firstName;
 	this.lastName = lastName;
 	this.birthDate = birthDate;
 	this.phoneNum = phoneNum;
@@ -221,14 +230,15 @@ public Profile(String firsName, String lastName, LocalDate birthDate, String pho
 	this.address = address;
 	this.City = city;
 	this.country = country;
-		this.status = status;
-		this.isActive = isActive;
+	this.status = status;
+	setUser(user);
+	this.isActive = isActive;
 	}
 
 //ToString
 @Override
 public String toString() {
-	return "Profile [profileId=" + profileId + ", firsName=" + firsName + ", lastName=" + lastName + ", birthDate="
+	return "Profile [profileId=" + profileId + ", firstName=" + firstName + ", lastName=" + lastName + ", birthDate="
 			+ birthDate + ", phoneNum=" + phoneNum + ", EmergenceNum=" + EmergenceNum + ", activity=" + activity
 			+ ", position=" + position + ", address=" + address + ", City=" + City + ", country=" + country
 			+ ", status=" + status + ", isActive=" + isActive + "]";

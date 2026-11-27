@@ -134,6 +134,14 @@ public class ProfileRequest {
 		this.address = address;
 		this.city = city;
 		this.country = country;
+	//The address will never be left null
+	if (address != null) {
+		this.address = address;
+	} else {
+		this.address = new AddressRequest();
+	}
+	this.city = city;
+	this.country = country;
 	}
 }
  
